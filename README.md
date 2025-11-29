@@ -1,86 +1,155 @@
 # Virtual Try-On Platform
 
-Welcome to the Virtual Try-On Platform! This project allows users to visualize how clothing will look on them by using advanced face-swapping technology. It captures an image of the user’s face and seamlessly swaps it with the face of a fashion model wearing the selected clothing. This project leverages the power of machine learning with a Hugging Face model called `inswapper` and is built with a modern tech stack.
+Welcome to the Virtual Try-On Platform! This project allows users to visualize how clothing will look on them by using advanced AI-powered face-swapping technology. Users can upload their photo or use their webcam to capture an image, then seamlessly swap their face with fashion models wearing different outfits.
 
 ## Features
 
-- **Face Swapping:** Accurately swaps the user's face with that of a fashion model to give a realistic preview of how the clothing will look.
-- **User Authentication:** Secure user authentication powered by Clerk.
-- **Frontend:** Built with React, Tailwind CSS, and Vite for a fast and responsive user experience.
-- **Backend:** Python-based server using Flask, handling image processing and face swapping.
-- **Extensible:** Future plans include integrating AR/VR technology for an immersive experience that can extend beyond fashion to furniture and other items.
-
-## Screenshots
-
-### Full Page UI
-![Screenshot 2024-08-18 at 3 52 49 PM](https://github.com/user-attachments/assets/3865ef16-528a-4754-a8d7-e3f2808912ce)
-<br></br>
-![Screenshot 2024-08-18 at 3 53 06 PM](https://github.com/user-attachments/assets/6b7c005f-ee0e-441d-ade1-c5c3877ce681)
-
-### Detailed UI Components
-
-<img width="1435" alt="Screenshot 2024-08-18 at 3 57 32 PM" src="https://github.com/user-attachments/assets/6e2e132d-be96-4290-8997-50c0f9db019d">
-<img width="1408" alt="Screenshot 2024-08-18 at 3 58 12 PM" src="https://github.com/user-attachments/assets/adc52fa2-2ebf-4ba5-98c5-b38fdda34cfb">
+- **AI Face Swapping:** Accurately swaps the user's face with fashion models using InsightFace and face-swapping models
+- **Live Camera Capture:** Take photos directly from your webcam for instant try-on
+- **File Upload:** Upload existing photos for virtual try-on
+- **Real-time Processing:** See results within seconds using CPU-optimized inference
+- **Modern UI:** Professional, responsive interface built with React and Tailwind CSS
+- **Multiple Outfits:** Browse and try on various clothing styles
 
 ## Tech Stack
 
-- **Frontend:** React + Tailwind CSS + Vite
-- **Backend:** Flask (Python)
-- **Authentication:** Clerk
-- **Machine Learning Model:** `inswapper` (Hugging Face)
+### Frontend
+- **React 18** - Modern UI library
+- **Vite** - Fast build tool and dev server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Axios** - HTTP client for API requests
+
+### Backend
+- **Flask** - Python web framework
+- **InsightFace** - Face detection and analysis
+- **ONNX Runtime** - Optimized model inference (CPU)
+- **OpenCV** - Image processing
+- **Pillow** - Image manipulation
+
+### AI/ML Models
+- **inswapper_128.onnx** - Face swapping model
+- **buffalo_l** - Face detection and recognition models
 
 ## Installation
+
+### Prerequisites
+- Python 3.10+
+- Node.js 16+
+- pip and npm
 
 ### Backend Setup
 
 1. Clone the repository:
     ```bash
-    git clone https://github.com/your-username/your-repo-name.git
+    git clone https://github.com/URK23CS1225/virtualtryon.git
+    cd virtualtryon
     ```
-2. Navigate to the `roop/roop` directory:
+
+2. Navigate to the backend directory:
     ```bash
-    cd roop/roop
+    cd roop
     ```
-3. Install the required Python packages:
+
+3. Install Python dependencies:
     ```bash
     pip install -r requirements.txt
     ```
+
 4. Run the Flask server:
     ```bash
     python server.py
     ```
+    The backend will run on `http://127.0.0.1:5000`
 
 ### Frontend Setup
 
-1. Navigate to the `frontend` directory:
+1. Navigate to the frontend directory:
     ```bash
     cd frontend
     ```
-2. Install the necessary dependencies:
+
+2. Install dependencies:
     ```bash
     npm install
     ```
+
 3. Start the development server:
     ```bash
     npm run dev
     ```
+    The frontend will run on `http://localhost:5173`
 
 ## Usage
 
-1. Sign in using your credentials (handled by Clerk).
-2. Select the clothing item you want to try on.
-3. Upload your image with a full face view.
-4. The platform will process the images and display the result with your face swapped onto the model.
+1. Open your browser and go to `http://localhost:5173`
+2. Browse through the available outfits
+3. Click "Try This Outfit" on any clothing item
+4. Choose to either:
+   - **Use Camera**: Capture a photo using your webcam
+   - **Upload File**: Select an existing photo from your device
+5. Click "Apply Try-On" to process the image
+6. View your result showing your face on the model wearing the outfit
 
-## Future Scope
+## Project Structure
 
-- **AR/VR Integration:** Extend the platform to include AR/VR capabilities, allowing users to visualize not only clothing but also furniture, accessories, and more in a 3D environment.
-- **Expanded Item Visualization:** Enhance the platform to include a wide range of items, offering a comprehensive virtual shopping experience.
+```
+VirtualTryOnPlatform/
+├── frontend/                 # React frontend
+│   ├── src/
+│   │   ├── components/      # React components
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── ClothCard.jsx
+│   │   │   └── CameraCapture.jsx
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── public/
+│   │   └── data/
+│   │       └── clothes.json # Outfit catalog
+│   └── package.json
+├── roop/                    # Python backend
+│   ├── server.py           # Flask API server
+│   ├── face_swap_simple.py # Face swap script
+│   ├── requirements.txt    # Python dependencies
+│   └── roop/              # Core face-swapping modules
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+## How It Works
+
+1. **User uploads/captures photo**: Frontend sends the user's photo to the backend
+2. **Backend downloads model image**: Fetches the outfit image from the catalog
+3. **Face detection**: InsightFace detects faces in both images
+4. **Face swapping**: The inswapper model swaps the user's face onto the model
+5. **Result returned**: Processed image is sent back to the frontend and displayed
+
+## Future Enhancements
+
+### Planned Features
+- **Full Body Try-On**: Implement VITON/HR-VITON for realistic garment transfer to user's body
+- **Pose Estimation**: Match user's pose to model's pose using OpenPose or MediaPipe
+- **3D Body Reconstruction**: Create 3D avatars using SMPL/SMPL-X models
+- **AR/VR Integration**: Real-time try-on using ARKit, ARCore, or WebXR
+- **Size Recommendations**: ML-based size prediction from body measurements
+- **Multi-view Synthesis**: Generate 360° views of outfits
+- **Skin Tone Adaptation**: Adjust outfit colors to complement user's skin tone
+- **User Accounts**: Save favorites, history, and preferences
+- **Shopping Cart**: Add e-commerce functionality
 
 ## Contributing
 
-Contributions are welcome! If you have ideas for improving the platform or adding new features, feel free to fork the repository and submit a pull request.
+Contributions are welcome! Feel free to:
+- Report bugs
+- Suggest new features
+- Submit pull requests
 
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+- InsightFace for face detection models
+- ONNX Runtime for optimized inference
+- React and Tailwind CSS communities

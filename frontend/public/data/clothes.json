@@ -2,31 +2,31 @@
     {
         "id": 1,
         "image": "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?w=400",
-        "description": "Trendy Summer Dress",
+        "description": "Denim Shirt",
         "price": 120
     },
     {
         "id": 2,
         "image": "https://images.pexels.com/photos/1055691/pexels-photo-1055691.jpeg?w=400",
-        "description": "Casual Denim Style",
+        "description": "Chic Yellow Bodycon",
         "price": 95
     },
     {
         "id": 3,
         "image": "https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg?w=400",
-        "description": "Elegant Black Outfit",
+        "description": "Striped Button-Down Shirt",
         "price": 145
     },
     {
         "id": 4,
         "image": "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?w=400",
-        "description": "Professional Blazer",
+        "description": "Wide-Brim Hat and Lace Top",
         "price": 155
     },
     {
         "id": 5,
         "image": "https://images.pexels.com/photos/1468379/pexels-photo-1468379.jpeg?w=400",
-        "description": "Chic Casual Wear",
+        "description": "Embroidered Pink Ao Dai",
         "price": 85
     },
     {
@@ -38,13 +38,13 @@
     {
         "id": 7,
         "image": "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?w=400",
-        "description": "Stylish Red Dress",
+        "description": "White Oversized Shirt and Slip Dress",
         "price": 130
     },
     {
         "id": 8,
         "image": "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?w=400",
-        "description": "Evening Gown",
+        "description": "Business Formal",
         "price": 200
     },
     {
