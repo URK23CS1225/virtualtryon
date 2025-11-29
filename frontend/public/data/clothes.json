@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "image": "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?w=400",
+        "description": "Trendy Summer Dress",
+        "price": 120
+    },
+    {
+        "id": 2,
+        "image": "https://images.pexels.com/photos/1055691/pexels-photo-1055691.jpeg?w=400",
+        "description": "Casual Denim Style",
+        "price": 95
+    },
+    {
+        "id": 3,
+        "image": "https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg?w=400",
+        "description": "Elegant Black Outfit",
+        "price": 145
+    },
+    {
+        "id": 4,
+        "image": "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?w=400",
+        "description": "Professional Blazer",
+        "price": 155
+    },
+    {
+        "id": 5,
+        "image": "https://images.pexels.com/photos/1468379/pexels-photo-1468379.jpeg?w=400",
+        "description": "Chic Casual Wear",
+        "price": 85
+    },
+    {
+        "id": 6,
+        "image": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400",
+        "description": "Business Formal",
+        "price": 175
+    },
+    {
+        "id": 7,
+        "image": "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?w=400",
+        "description": "Stylish Red Dress",
+        "price": 130
+    },
+    {
+        "id": 8,
+        "image": "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?w=400",
+        "description": "Evening Gown",
+        "price": 200
+    },
+    {
+        "id": 9,
+        "image": "https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?w=400",
+        "description": "Street Fashion",
+        "price": 100
+    },
+    {
+        "id": 10,
+        "image": "https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?w=400",
+        "description": "Modern Casual",
+        "price": 90
+    }
+]
